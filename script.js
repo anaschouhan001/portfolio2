@@ -21,6 +21,22 @@ const projects = [
     github: GH + 'AI-Researcher', live: ''
   },
   {
+    title: 'RAG LangGraph Agent',
+    cat: 'genai', catLabel: 'Generative AI · Full Stack', icon: 'fa-diagram-project',
+    metric: 'Tool-calling RAG · streamed over SSE',
+    desc: 'A LangGraph StateGraph agent on a Groq-hosted LLM that routes each question to FAISS semantic search (Gemini embeddings) or arithmetic tools. A FastAPI backend streams every tool call and result over Server-Sent Events to a React + TypeScript chat UI, with document upload and re-indexing.',
+    tags: ['Python', 'LangGraph', 'FAISS', 'FastAPI', 'React', 'TypeScript', 'Groq'],
+    github: GH + 'RAG_Agent', live: ''
+  },
+  {
+    title: 'ResearchMind: Multi-Agent Research System',
+    cat: 'genai', catLabel: 'Generative AI · Multi-Agent', icon: 'fa-users-gear',
+    metric: '4-step pipeline · search, read, write, critique',
+    desc: 'Two ReAct agents (Tavily web search and a BeautifulSoup page reader) feed Writer and Critic LCEL chains that draft a structured, sourced report and score it out of 10. Includes automatic Gemini model fallback and a Streamlit UI with a live pipeline stepper and Markdown export.',
+    tags: ['Python', 'LangChain', 'LCEL', 'Gemini', 'Tavily', 'Streamlit'],
+    github: GH + 'Multi-Agentic-Research-Project', live: ''
+  },
+  {
     title: 'AI Resume Screening & Classification',
     cat: 'ml', catLabel: 'NLP · Machine Learning', icon: 'fa-file-lines',
     metric: '98% test accuracy',
@@ -80,6 +96,13 @@ const projects = [
     desc: 'Linear regression model that predicts house prices, with data cleaning, feature analysis, visualization and evaluation of model performance.',
     tags: ['Python', 'scikit-learn', 'Pandas', 'NumPy', 'Regression'],
     github: GH + 'linear_regression_practice.project', live: ''
+  },
+  {
+    title: 'Logistic Regression Classifier',
+    cat: 'ml', catLabel: 'Machine Learning', icon: 'fa-chart-line',
+    desc: 'Classification model built with scikit-learn, covering data preprocessing, train-test splitting and evaluation with accuracy, confusion matrix, precision, recall and F1-score.',
+    tags: ['Python', 'scikit-learn', 'Classification', 'Model Evaluation'],
+    github: GH + 'logistic.regression-Practice', live: ''
   },
   {
     title: 'Facial Emotion Detection',
