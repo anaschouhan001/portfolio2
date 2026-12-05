@@ -1,12 +1,6 @@
-/*
- * PROJECT DATA
- * To add a live demo link, paste the deployed URL into `live`
- * (e.g. "https://resume-screening.streamlit.app"). A "Live Demo" button
- * appears automatically when `live` is set.
- */
 const GH = 'https://github.com/anaschouhan001/';
 
-const projects = [
+export const projects = [
   {
     title: 'ResearchGPT: Agentic AI Research Platform',
     cat: 'genai', catLabel: 'Generative AI', icon: 'fa-robot', featured: true,
@@ -112,74 +106,3 @@ const projects = [
     github: GH + 'Emotion-detection-using-facial-expression', live: ''
   }
 ];
-
-/* ---------- Render projects ---------- */
-const grid = document.getElementById('projectGrid');
-
-function card(p) {
-  const body = p.points
-    ? `<ul>${p.points.map(x => `<li>${x}</li>`).join('')}</ul>`
-    : `<p>${p.desc}</p>`;
-  const links = [];
-  if (p.live) links.push(`<a class="live" href="${p.live}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>`);
-  if (p.github) links.push(`<a href="${p.github}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source Code</a>`);
-  if (!p.github && !p.live) links.push(`<span class="note"><i class="fa-solid fa-lock"></i> Built for a private workflow</span>`);
-  return `
-    <article class="project reveal${p.featured ? ' featured' : ''}" data-cat="${p.cat}">
-      <div class="project-top">
-        <div class="project-icon"><i class="fa-solid ${p.icon}"></i></div>
-        <span class="project-cat">${p.catLabel}</span>
-      </div>
-      <h3>${p.title}</h3>
-      ${p.metric ? `<span class="metric">${p.metric}</span>` : ''}
-      ${body}
-      <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
-      <div class="project-links">${links.join('')}</div>
-    </article>`;
-}
-
-grid.innerHTML = projects.map(card).join('');
-
-document.getElementById('filters').addEventListener('click', e => {
-  const btn = e.target.closest('.chip');
-  if (!btn) return;
-  document.querySelectorAll('#filters .chip').forEach(c => c.classList.toggle('active', c === btn));
-  const f = btn.dataset.filter;
-  grid.querySelectorAll('.project').forEach(el => {
-    el.hidden = f !== 'all' && el.dataset.cat !== f;
-  });
-});
-
-/* ---------- Reveal on scroll ---------- */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-/* ---------- Active nav link ---------- */
-const navLinks = [...document.querySelectorAll('.nav a')];
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });
-document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
-
-/* ---------- Mobile menu ---------- */
-const nav = document.getElementById('nav');
-document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
-navLinks.forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-
-/* ---------- Theme toggle ---------- */
-const root = document.documentElement;
-const themeBtn = document.getElementById('themeToggle');
-const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-const syncIcon = () => { themeBtn.innerHTML = `<i class="fa-solid ${isDark() ? 'fa-sun' : 'fa-moon'}"></i>`; };
-themeBtn.addEventListener('click', () => {
-  root.dataset.theme = isDark() ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-  syncIcon();
-});
-syncIcon();
-
-document.getElementById('year').textContent = new Date().getFullYear();
